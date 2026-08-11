@@ -24,7 +24,11 @@ permissions:
 jobs:
   review:
     name: Claude review
-    runs-on: self-hosted
+    # `[self-hosted, Linux]`, not a bare `self-hosted`. Three Mac Studio
+    # runners joined the frogbark org and carry the `self-hosted` label too,
+    # so a bare value could schedule this onto macOS and put it in contention
+    # with iOS builds. This review runs on the Linux box, as it always has.
+    runs-on: [self-hosted, Linux]
     timeout-minutes: 10
     # Skip draft PRs (review once marked ready). Secrets aren't exposed to fork
     # PRs, so skip those rather than fail.
