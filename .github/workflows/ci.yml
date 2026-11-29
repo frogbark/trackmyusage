@@ -37,7 +37,7 @@ jobs:
     runs-on: ${{ vars.CI_RUNNER_MACOS || 'macos-15' }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Assert the runner is macOS
         # If CI_RUNNER_MACOS is ever pointed somewhere else, fail here with a sentence
@@ -50,7 +50,7 @@ jobs:
           }
           swift --version
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .build
           key: spm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}
@@ -104,7 +104,7 @@ jobs:
     timeout-minutes: 15
     container: swift:6.0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build the platform-neutral targets
         run: swift build --target TMUProviders --target TMUDesign
